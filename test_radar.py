@@ -1,5 +1,5 @@
 import unittest
-from radar import Page, candidate, classify, event_from, status, merge_events, scan_changes
+from radar import Page, candidate, classify, event_from, status, merge_events, scan_changes, pending_date
 from enrich import form_state, form_allowed
 
 
@@ -54,7 +54,12 @@ class RadarTests(unittest.TestCase):
         e=event_from('Seminar','Thời gian: 15:30 - 17:00, 18/12/2026 (thứ sáu)','https://hcmus.edu.vn/a','Trường')
         self.assertEqual(e['dates'][0]['time'],'15:30')
         self.assertEqual(e['dates'][0]['end_time'],'17:00')
+        e=event_from('Seminar','Thời gian: 18/12/2026, 13h30 - 15h30','https://hcmus.edu.vn/a','Trường')
+        self.assertEqual(e['dates'][0]['end_time'],'15:30')
+        self.assertTrue(pending_date({'kind':'event','date':'2026-12-18','time':'13:30'},'2026-12-18','14:00'))
+        self.assertFalse(pending_date(e['dates'][0],'2026-12-18','16:00'))
         self.assertEqual(form_state(b'<p>This form is currently not accepting responses.</p>','https://docs.google.com/forms/test'),'closed')
+        self.assertEqual(form_state(b'<script>no longer accepting responses</script><p>Register</p>','https://docs.google.com/forms/test'),'reachable')
         self.assertEqual(form_state(b'<p>Register</p>','https://docs.google.com/forms/test'),'reachable')
         self.assertFalse(form_allowed('https://docs.google.com.evil.test/forms'))
 
