@@ -132,13 +132,21 @@ def form_state(body, final_url):
 def check_form(url, agent):
     try:
         if not form_allowed(url) or not allowed_by_robots(url,form_allowed,agent):
-            return 'unknown'
+            return {'state':'unknown'}
         data,_,final = safe_fetch(url,form_allowed,1_500_000,agent)
-        return form_state(data,final)
+        html=data.decode('utf-8','replace')
+        title=re.search(r'<title[^>]*>(.*?)</title>',html,re.I|re.S)
+        result={'state':form_state(data,final)}
+        if title:
+            from html import unescape
+            name=' '.join(unescape(re.sub(r'<[^>]+>',' ',title.group(1))).split())[:180]
+            if name and not re.fullmatch(r'(?:Google Forms|Microsoft Forms|Google Drive|Sign in|Google Accounts|Microsoft|Loading\.{0,3})',name,re.I):
+                result['form_title']=name
+        return result
     except urllib.error.HTTPError as exc:
-        return 'broken' if exc.code in (404,410) else 'unknown'
+        return {'state':'broken' if exc.code in (404,410) else 'unknown'}
     except (OSError,ValueError,urllib.error.URLError):
-        return 'unknown'
+        return {'state':'unknown'}
 
 
 def check_links(events, stamp, agent, maximum=12):
@@ -148,8 +156,10 @@ def check_links(events, stamp, agent, maximum=12):
             continue
         for link in e['links']:
             links.setdefault(link['url'],[]).append(link)
-    urls=list(links)[:maximum]
+    # Unchecked and oldest checks rotate through the budget instead of starving later events.
+    urls=sorted(links,key=lambda url:min(x.get('checked','') for x in links[url]))[:maximum]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        for url,state in zip(urls,pool.map(lambda url:check_form(url,agent),urls)):
+        for url,result in zip(urls,pool.map(lambda url:check_form(url,agent),urls)):
             for link in links[url]:
-                link.update(state=state,checked=stamp)
+                link.pop('form_title',None)
+                link.update(result,checked=stamp)
