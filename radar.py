@@ -223,6 +223,9 @@ def extract_dates(body, published=None):
         else:
             label_text=preceding+' '+current_line
         after = body[hit.end():hit.end()+35]
+        # Faculty article headers include a publication timestamp followed by GMT and views.
+        if re.match(r'\s*[,–-]?\s*\d{1,2}:\d{2}\s*(?:GMT|UTC)\s*\+?\d',after,re.I):
+            continue
         context = fold(label_text)
         after_label = fold(after).strip(' \n:–-')
         after_deadline=bool(re.match(r'(han (?:cuoi|nhan|nop)|deadline)',after_label))
@@ -263,6 +266,8 @@ def extract_dates(body, published=None):
         time_text = f'{int(clock.group(1)):02d}:{clock.group(2)}' if clock and int(clock.group(1))<24 and int(clock.group(2))<60 else ''
         evidence = clean(before[-100:] + hit.group() + after[:30])
         entry = {'date':date.isoformat(),'time':time_text,'kind':kind,'evidence':evidence,'inferred':inferred}
+        if re.search(r'du kien.{0,40}$',context):
+            entry['tentative']=True
         if time_range and int(time_range.group(1))<24 and int(time_range.group(2))<60 and int(time_range.group(3))<24 and int(time_range.group(4))<60:
             entry.update(time=f'{int(time_range.group(1)):02d}:{time_range.group(2)}',end_time=f'{int(time_range.group(3)):02d}:{time_range.group(4)}')
         if not any(x['date']==entry['date'] and x['kind']==kind for x in records):
@@ -395,7 +400,7 @@ def status(event, today):
 
 def scan_changes(old, new):
     def signature(e):
-        return (e['title'], sorted((d['date'],d['time'],d.get('end_time',''),d.get('start_date',''),d['kind'],d.get('ocr',False)) for d in e['dates']),
+        return (e['title'], sorted((d['date'],d['time'],d.get('end_time',''),d.get('start_date',''),d['kind'],d.get('ocr',False),d.get('tentative',False)) for d in e['dates']),
                 sorted((f['url'],f.get('state','unknown')) for f in e['links']), e.get('recognition',''), e.get('details',{}),
                 e.get('category',{}).get('code',''),e.get('notice',''))
     return signature(old) != signature(new)
