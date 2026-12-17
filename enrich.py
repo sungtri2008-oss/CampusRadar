@@ -12,6 +12,7 @@ import urllib.parse
 import urllib.request
 import urllib.robotparser
 from pathlib import Path
+from html.parser import HTMLParser
 
 
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
@@ -78,7 +79,13 @@ class PosterReader:
                 image=Path(directory)/'poster'
                 image.write_bytes(raw)
                 output=subprocess.run([self.command,str(image),'stdout','-l','vie+eng','--psm','11'],capture_output=True,timeout=25,check=True,encoding='utf-8',errors='replace')
-            text=output.stdout.strip()[:5000]
+            lines=output.stdout.splitlines()
+            selected=set()
+            for n,line in enumerate(lines):
+                if re.search(r'\d{1,2}\s*[/.:h]\s*\d{1,2}|thời gian|địa điểm|đối tượng|đăng ký|minh chứng|ghi nhận|workshop|seminar|cuộc thi|hội thảo|https?://',line,re.I):
+                    selected.update(range(max(0,n-1),min(len(lines),n+2)))
+            text='\n'.join(lines[n] for n in sorted(selected))[:1500]
+            text=re.sub(r'\b[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}\b|(?<!\d)(?:\+84|0)(?:[ .-]?\d){9,10}(?!\d)','[liên hệ trong bài gốc]',text)
             with self.lock:
                 self.cache[key]=text
                 self.read+=1
@@ -99,7 +106,20 @@ def form_allowed(url):
 
 
 def form_state(body, final_url):
-    text=body.decode('utf-8','replace').lower()
+    class VisibleText(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.skip=0; self.parts=[]
+        def handle_starttag(self,tag,attrs):
+            if tag in ('script','style','template'):
+                self.skip+=1
+        def handle_endtag(self,tag):
+            if tag in ('script','style','template'):
+                self.skip=max(0,self.skip-1)
+        def handle_data(self,text):
+            if not self.skip:
+                self.parts.append(text)
+    parser=VisibleText(); parser.feed(body.decode('utf-8','replace'))
+    text=' '.join(parser.parts).lower()
     closed=('no longer accepting responses','not accepting responses','không còn chấp nhận câu trả lời','không còn nhận phản hồi','this form is currently not accepting responses','this form is closed','biểu mẫu này đã đóng','form này đã đóng')
     if any(x in text for x in closed):
         return 'closed'
