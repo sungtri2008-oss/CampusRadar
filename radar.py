@@ -1,6 +1,7 @@
 """Campus Radar: public university sources, conservative date extraction, durable snapshots."""
 import argparse
 import concurrent.futures
+import copy
 import datetime as dt
 import email.utils
 import hashlib
@@ -25,6 +26,7 @@ from enrich import PosterReader, SafeRedirect, check_links
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'docs' / 'events.json'
+PRIVATE_DATA = ROOT / '.private-events.json'
 SOURCE_FILE = ROOT / 'sources.json'
 TZ = dt.timezone(dt.timedelta(hours=7))
 UA = 'CampusRadar/2.0 (student public event reader)'
@@ -208,13 +210,16 @@ def extract_dates(body, published=None):
         after = body[hit.end():hit.end()+35]
         context = fold(before)
         after_label = fold(after).strip(' \n:–-')
+        after_deadline=bool(re.match(r'(han (?:cuoi|nhan|nop)|deadline)',after_label))
         if re.match(r'(thong bao ket qua|xac nhan du lieu|cong bo ket qua)',after_label):
             continue
         # A plan number or publication date is not an event date.
         if re.search(r'(ke hoach so|thong bao so|quyet dinh so|ban hanh|ngay ky|cap nhat lan cuoi|ky niem|so \d+[-/]).{0,65}$',context):
             continue
         labels = list(LABEL.finditer(before))
-        if not labels:
+        if after_deadline:
+            kind='registration'
+        elif not labels:
             if not re.search(r'(thu [2-7]|chu nhat|t[2-7])',fold(after)):
                 continue
             kind = 'event'
@@ -231,10 +236,10 @@ def extract_dates(body, published=None):
                 kind = 'registration'
             else:
                 kind = 'event'
-        if re.match(r'(han (?:cuoi|nhan|nop)|deadline)',after_label):
-            kind='registration'
         # Capture only times close to the date; never invent a time.
         time_range=re.search(r'(\d{1,2})\s*(?:g|h|:)\s*(\d{2})\s*[-–—]\s*(\d{1,2})\s*(?:g|h|:)\s*(\d{2})\s*[,\s]*(?:(?:thứ\s+\w+|chủ nhật)[,\s]*)?(?:ngày\s*)?$',before,re.I)
+        if not time_range:
+            time_range=re.match(r'\s*[,–-]?\s*(?:lúc\s+)?(\d{1,2})\s*(?:g|h|:)\s*(\d{2})\s*[-–—]\s*(\d{1,2})\s*(?:g|h|:)\s*(\d{2})',after,re.I)
         clock = re.search(r'(\d{1,2})\s*(?:g|h|:)\s*(\d{2})\s*(?:phút\s*)?[,\s]*(?:ngày\s*)?$',before,re.I)
         if not clock:
             clock = re.match(r'\s*[,–-]?\s*(?:lúc\s+)?(\d{1,2})\s*(?:g|h|:)\s*(\d{2})',after,re.I)
@@ -299,14 +304,19 @@ def event_from(title, body, url, source, links=(), checked=None, published=None,
             'checked':checked}
 
 
+def pending_date(x,today,clock=None):
+    clock=clock if clock is not None else (now().strftime('%H:%M') if today==now().date().isoformat() else '')
+    end=x.get('end_time') or (x.get('time') if x['kind']!='event' else '')
+    return x['date']>today or (x['date']==today and (not end or not clock or end>=clock))
+
+
 def status(event, today):
     dates = event['dates']
     if not dates:
         return 'unknown'
     clock=now().strftime('%H:%M') if today==now().date().isoformat() else ''
     def pending(x):
-        end=x.get('end_time') or x.get('time')
-        return x['date']>today or (x['date']==today and (not end or not clock or end>=clock))
+        return pending_date(x,today,clock)
     future = [x['date'] for x in dates if pending(x)]
     if not future:
         return 'expired'
@@ -379,7 +389,8 @@ def meta_posts(source, token):
         body=post.get('message','')
         url=post.get('permalink_url','')
         title=next((clean(line) for line in body.splitlines() if clean(line)), '')[:160]
-        if candidate(title) and web_url(url) and (urllib.parse.urlsplit(url).hostname or '').endswith('facebook.com'):
+        host=urllib.parse.urlsplit(url).hostname or ''
+        if candidate(title) and web_url(url) and (host=='facebook.com' or host.endswith('.facebook.com')):
             events.append(event_from(title,body,url,source['name'],published=published_date(post.get('created_time'))))
     return events
 
@@ -489,10 +500,25 @@ def write_data(data):
     temp.replace(DATA)
 
 
+def private_events():
+    return json.loads(PRIVATE_DATA.read_text(encoding='utf-8')) if PRIVATE_DATA.exists() else []
+
+
+def save_private(events):
+    temp=PRIVATE_DATA.with_suffix('.tmp')
+    temp.write_text(json.dumps(events,ensure_ascii=False),encoding='utf-8')
+    temp.replace(PRIVATE_DATA)
+
+
 def scan(as_of=None):
     data = read_data()
-    previous = {e['id']:e for e in data['events']}
-    original = dict(previous)
+    legacy_private=[e for e in data['events'] if e['source']=='Bài do bạn nhập']
+    if legacy_private and not os.getenv('GITHUB_ACTIONS'):
+        records={e['id']:e for e in private_events()}
+        records.update({e['id']:e for e in legacy_private})
+        save_private(list(records.values()))
+    previous = {e['id']:e for e in data['events'] if e['source']!='Bài do bạn nhập'}
+    original = copy.deepcopy(previous)
     known={e['url'] for e in previous.values()}
     known.update(a['url'] for e in previous.values() for a in e.get('aliases',[]))
     sources = json.loads(SOURCE_FILE.read_text(encoding='utf-8'))
@@ -506,7 +532,7 @@ def scan(as_of=None):
         for e in events:
             old = previous.get(e['id'])
             e['first_seen'] = old.get('first_seen',e['checked']) if old else e['checked']
-            e['changed'] = bool(old and scan_changes(old,e))
+            e['changed'] = False
             if old:
                 e['aliases']=old.get('aliases',[])
                 for link in e['links']:
@@ -516,8 +542,7 @@ def scan(as_of=None):
             previous[e['id']] = e
         health['checked'] = now().isoformat(timespec='seconds')
     for e in previous.values():
-        if e['id'] in original and e is original[e['id']]:
-            e['changed']=False
+        e['changed']=False
     events=merge_events(list(previous.values()))
     new_ids=[]
     changed_ids=[]
@@ -525,13 +550,15 @@ def scan(as_of=None):
         e['status'] = status(e,today)
         if e['id'] not in original:
             new_ids.append(e['id'])
-        elif e.get('changed'):
-            changed_ids.append(e['id'])
+        else:
+            e['changed']=scan_changes(original[e['id']],e)
+            if e['changed']:
+                changed_ids.append(e['id'])
     stamp = now().isoformat(timespec='seconds')
     check_links(events,stamp,UA)
     sources_status = [health for _,health in results]
     top = {'time':stamp,'new':len(new_ids),'changed':len(changed_ids),'active':sum(e['status'] in ('active','urgent') for e in events),'ok':sum(s['state']=='ok' for s in sources_status),'ocr':posters.read,'ocr_failed':posters.errors}
-    data.update(version=2,events=events,sources=sources_status,updated=stamp,as_of=today,new_ids=new_ids,changed_ids=changed_ids,poster_cache=dict(list(posters.cache.items())[-200:]),ocr_available=bool(posters.command),history=[top]+data.get('history',[])[:119])
+    data.update(version=2,events=events,sources=sources_status,updated=stamp,as_of=today,new_ids=new_ids,changed_ids=changed_ids,poster_cache=dict(list(posters.cache.items())[-200:]),ocr_available=bool(posters.command),rules=RULES,history=[top]+data.get('history',[])[:119])
     write_data(data)
     return data
 
@@ -543,9 +570,7 @@ def import_post(payload):
     e = event_from(title,body,url,'Bài do bạn nhập')
     e['first_seen']=e['checked']
     e['status']=status(e,now().date().isoformat())
-    data=read_data()
-    data['events']=[x for x in data['events'] if x['id']!=e['id']]+[e]
-    write_data(data)
+    save_private([x for x in private_events() if x['id']!=e['id']]+[e])
     return e
 
 
