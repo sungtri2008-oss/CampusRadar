@@ -84,3 +84,9 @@ jobs:
         run: |
           python report_issue.py > /tmp/radar-report.md
           gh issue comment 1 --repo "$GITHUB_REPOSITORY" --body-file /tmp/radar-report.md
+      - name: Notify scan or deployment failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment 1 --repo "$GITHUB_REPOSITORY" --body "⚠️ Campus Radar: lượt quét hoặc triển khai thất bại. Website có thể còn dữ liệu cũ. Xem [lượt chạy](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
