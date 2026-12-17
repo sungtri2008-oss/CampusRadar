@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 concurrency:
@@ -36,6 +37,7 @@ jobs:
             git push
           fi
       - name: Send optional email
+        continue-on-error: true
         env:
           RADAR_MAIL_FROM: ${{ secrets.RADAR_MAIL_FROM }}
           RADAR_MAIL_PASSWORD: ${{ secrets.RADAR_MAIL_PASSWORD }}
@@ -50,3 +52,9 @@ jobs:
       - name: Deploy dashboard
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Post scheduled report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python report_issue.py > /tmp/radar-report.md
+          gh issue comment 1 --repo "$GITHUB_REPOSITORY" --body-file /tmp/radar-report.md
