@@ -52,7 +52,7 @@ def report(data):
             date=d['date'][8:10]+'/'+d['date'][5:7]+'/'+d['date'][:4]
             if d.get('start_date'):
                 date=d['start_date']+' → '+date
-            lines.append(f"- {kinds.get(d['kind'],d['kind'])}: {date} {d['time']}"+('–'+d['end_time'] if d.get('end_time') else '')+(' (năm suy từ nguồn)' if d.get('inferred') else ''))
+            lines.append(f"- {kinds.get(d['kind'],d['kind'])}: {date} {d['time']}"+('–'+d['end_time'] if d.get('end_time') else '')+(' (năm suy từ nguồn)' if d.get('inferred') else '')+(' (dự kiến trong bài)' if d.get('tentative') else ''))
         for field,label in [('location','Địa điểm'),('audience','Đối tượng'),('eligibility','Điều kiện'),('organizer','Đơn vị'),('format','Hình thức')]:
             if e.get('details',{}).get(field):
                 lines.append(f"- {label}: {e['details'][field]}")
