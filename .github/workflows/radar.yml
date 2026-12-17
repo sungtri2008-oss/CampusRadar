@@ -1,0 +1,52 @@
+name: Campus Radar
+on:
+  schedule:
+    - cron: '0 5,14 * * *' # 12:00 and 21:00 ICT
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: campus-radar
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run checks
+        run: python -m unittest test_radar
+      - name: Update campus events
+        run: python radar.py --scan
+      - name: Save snapshot
+        run: |
+          git config user.name 'Campus Radar'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/events.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update campus events'
+            git push
+          fi
+      - name: Send optional email
+        env:
+          RADAR_MAIL_FROM: ${{ secrets.RADAR_MAIL_FROM }}
+          RADAR_MAIL_PASSWORD: ${{ secrets.RADAR_MAIL_PASSWORD }}
+          RADAR_MAIL_TO: ${{ secrets.RADAR_MAIL_TO }}
+        run: python mail_report.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
