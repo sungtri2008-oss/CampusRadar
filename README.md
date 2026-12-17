@@ -2,6 +2,9 @@
 
 Trợ lý theo dõi sự kiện sinh viên, miễn phí, chạy Python 3.11+ và trang web tĩnh. Không cần ChatGPT Plus, không cần API trả phí, không cần Node hoặc cài thư viện để chạy bản này.
 
+- [Mở Campus Radar](https://sungtri2008-oss.github.io/CampusRadar/).
+- [Nhận báo cáo 12:00 và 21:00](https://github.com/sungtri2008-oss/CampusRadar/issues/1). Bấm Subscribe nếu chưa theo dõi; khi GitHub bật thông báo email hoặc web cho cuộc thảo luận đang theo dõi, bạn sẽ nhận các báo cáo từ bot. Báo cáo chỉ chứa dữ liệu sự kiện công khai.
+
 ## Chạy ngay trên Windows
 
 1. Giải nén cả thư mục, giữ nguyên cấu trúc `docs/` và `sources.json`.
@@ -16,6 +19,7 @@ Quét có thể mất vài phút vì chương trình giới hạn số trang và
 - Tạo repository public mới của bạn và tải nội dung thư mục này lên nhánh mặc định, bao gồm `.github/workflows/radar.yml` và `docs/`. Chỉ công khai nội dung được phép công khai; không đưa thông tin cá nhân, tài khoản, mật khẩu, cookie, hoặc bài đã nhập riêng tư vào repo.
 - Vào **Settings → Pages → Build and deployment → Source → GitHub Actions**. Workflow có bước deploy chính thức nên không phụ thuộc việc GITHUB_TOKEN có kích hoạt build khi push hay không.
 - Vào **Actions → Campus Radar → Run workflow**. Lần đầu sẽ cập nhật dữ liệu và xuất link GitHub Pages; có thể bấm nút Check event trên web để đi tới workflow này và chạy theo ý muốn.
+- Workflow đăng báo cáo vào Issue #1 sau khi xuất bản dashboard. Nếu triển khai trên một repo khác, tạo issue để nhận báo cáo, rồi thay số issue và đường dẫn repo trong `report_issue.py` và workflow. Không cần Gmail app password khi dùng thông báo GitHub.
 - Lịch cấu hình 05:00 và 14:00 UTC, tương ứng 12:00 và 21:00 giờ Việt Nam. GitHub có thể chạy chậm hơn giờ yêu cầu. Scheduled workflow của repo public có thể bị ngừng sau 60 ngày repo không hoạt động; kiểm tra Actions định kỳ.
 - Tính năng email tùy chọn: trong **Settings → Secrets and variables → Actions**, thêm `RADAR_MAIL_FROM`, `RADAR_MAIL_TO` và `RADAR_MAIL_PASSWORD` (mật khẩu ứng dụng Gmail của tài khoản gửi do bạn tự tạo, nếu tài khoản hỗ trợ). Không đặt mật khẩu vào file. Workflow sẽ bỏ qua email nếu một trong các secret chưa có. Khi đã cấu hình, email gửi danh sách hoạt động có mốc còn hạn, link gốc và danh sách nguồn chưa quét đủ.
 
@@ -36,4 +40,3 @@ GitHub Actions standard runner và Pages của repository public thuộc phạm 
 ## Bảo trì
 
 Thêm nguồn website HCMUS vào `sources.json` với `type`: `listing`, `feed`, `sitemap`, `article`; nguồn mạng xã hội `social` hiển thị đường dẫn cho kiểm tra thủ công. Theo dõi trạng thái lỗi, chỉnh bộ chọn nguồn khi trường thay đổi website, xem lại quy tắc điểm mỗi học kỳ. Sao lưu `docs/events.json` khi chuyển sang repo hoặc máy mới. Để có báo cáo tiệm cận trợ lý tìm kiếm, bước tiếp theo là đánh giá độ bao phủ trên các fanpage với nguồn truy cập hợp lệ và đối chiếu vài lượt thực tế.
-
