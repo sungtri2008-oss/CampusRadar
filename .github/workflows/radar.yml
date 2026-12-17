@@ -14,7 +14,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -23,10 +23,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install Vietnamese poster OCR
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng
+          tesseract --list-langs
       - name: Run checks
         run: python -m unittest test_radar
       - name: Update campus events
+        env:
+          RADAR_META_TOKEN: ${{ secrets.RADAR_META_TOKEN }}
         run: python radar.py --scan
+      - name: Bundle browser OCR assets
+        continue-on-error: true
+        run: |
+          npm install --prefix "$RUNNER_TEMP/campus-ocr" --no-audit --no-fund --ignore-scripts tesseract.js@6.0.1
+          modules="$RUNNER_TEMP/campus-ocr/node_modules"
+          bundle="$RUNNER_TEMP/ocr-bundle"
+          mkdir -p "$bundle/core" "$bundle/lang"
+          cp "$modules/tesseract.js/dist/tesseract.min.js" "$modules/tesseract.js/dist/worker.min.js" "$bundle/"
+          cp "$modules/tesseract.js-core/"*.wasm* "$bundle/core/"
+          for lang in vie eng; do
+            model=$(find /usr/share/tesseract-ocr -name "$lang.traineddata" -print -quit)
+            test -n "$model"
+            gzip -c "$model" > "$bundle/lang/$lang.traineddata.gz"
+          done
+          cp "$modules/tesseract.js/LICENSE.md" "$bundle/" 2>/dev/null || true
+          cp "$modules/tesseract.js-core/LICENSE" "$bundle/core/" 2>/dev/null || true
+          mv "$bundle" docs/ocr
+          du -sh docs/ocr
       - name: Save snapshot
         run: |
           git config user.name 'Campus Radar'

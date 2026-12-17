@@ -37,6 +37,12 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if urlsplit(self.path).path=='/api/status':
             return self.reply(RUN)
+        if urlsplit(self.path).path=='/events.json':
+            data=radar.read_data()
+            events={e['id']:e for e in data['events']}
+            events.update({e['id']:e for e in radar.private_events()})
+            data['events']=list(events.values())
+            return self.reply(data)
         super().do_GET()
 
     def do_POST(self):
@@ -68,4 +74,3 @@ if __name__=='__main__':
         print('Campus Radar: http://127.0.0.1:8765')
         webbrowser.open('http://127.0.0.1:8765')
         server.serve_forever()
-

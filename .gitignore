@@ -1,6 +1,7 @@
 __pycache__/
+docs/ocr/
+.private-events.json
 *.pyc
 *.tmp
 .env
 *.secret
-

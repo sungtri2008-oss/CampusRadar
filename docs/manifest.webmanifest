@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "Campus Radar",
+  "short_name": "Campus Radar",
+  "description": "Theo dõi sự kiện sinh viên và hạn minh chứng",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#18233e",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
