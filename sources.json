@@ -1,5 +1,56 @@
 [
   {
+    "name": "Khoa Sinh học — thư mời Quỹ Vượt Khó",
+    "url": "https://fbb.hcmus.edu.vn/thu-moi-tham-du-le-ky-niem-20-nam-thanh-lap-va-trao-hoc-bong-quy-vuot-kho.html",
+    "type": "article",
+    "title": "Thư mời tham dự lễ kỷ niệm 20 năm Quỹ Vượt Khó"
+  },
+  {
+    "name": "Khoa Sinh học — tin từ các đơn vị",
+    "url": "https://fbb.hcmus.edu.vn/tin-tu-cac-don-vi-trong-khoa.html",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Sinh học — tin từ khoa",
+    "url": "https://fbb.hcmus.edu.vn/tin-tu-khoa.html",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Sinh học — tin hoạt động",
+    "url": "https://fbb.hcmus.edu.vn/tin-sinh-vien.html",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa CNTT — hội thảo, hội nghị",
+    "url": "https://www.fit.hcmus.edu.vn/tin-tuc/c/hoi-thao-hoi-nghi",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa CNTT — thông báo chung",
+    "url": "https://www.fit.hcmus.edu.vn/tin-tuc/c/thong-bao-chung",
+    "type": "listing"
+  },
+  {
+    "name": "Đoàn trường — bài viết mới qua WordPress",
+    "url": "https://doantn.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=30&_fields=title,link,date,modified,content",
+    "type": "wp"
+  },
+  {
+    "name": "Khoa Địa chất — bài viết mới",
+    "url": "https://geology.hcmus.edu.vn/wp-json/wp/v2/posts?per_page=30&_fields=title,link,date,modified,content",
+    "type": "wp"
+  },
+  {
+    "name": "Trường — bài viết mới qua WordPress",
+    "url": "https://hcmus.edu.vn/wp-json/wp/v2/posts?per_page=30&_fields=title,link,date,modified,content",
+    "type": "wp"
+  },
+  {
+    "name": "Phòng CTSV — API tin mới",
+    "url": "https://ctsv.hcmus.edu.vn/api/news/latest?page=1&limit=60",
+    "type": "ctsv"
+  },
+  {
     "name": "Phòng CTSV",
     "url": "https://ctsv.hcmus.edu.vn/sitemap.xml",
     "type": "sitemap"
