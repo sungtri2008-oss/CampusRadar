@@ -14,7 +14,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -40,16 +40,18 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/campus-ocr" --no-audit --no-fund --ignore-scripts tesseract.js@6.0.1
           modules="$RUNNER_TEMP/campus-ocr/node_modules"
-          mkdir -p docs/ocr/core docs/ocr/lang
-          cp "$modules/tesseract.js/dist/tesseract.min.js" "$modules/tesseract.js/dist/worker.min.js" docs/ocr/
-          cp "$modules/tesseract.js-core/"*.wasm* docs/ocr/core/
+          bundle="$RUNNER_TEMP/ocr-bundle"
+          mkdir -p "$bundle/core" "$bundle/lang"
+          cp "$modules/tesseract.js/dist/tesseract.min.js" "$modules/tesseract.js/dist/worker.min.js" "$bundle/"
+          cp "$modules/tesseract.js-core/"*.wasm* "$bundle/core/"
           for lang in vie eng; do
             model=$(find /usr/share/tesseract-ocr -name "$lang.traineddata" -print -quit)
             test -n "$model"
-            gzip -c "$model" > "docs/ocr/lang/$lang.traineddata.gz"
+            gzip -c "$model" > "$bundle/lang/$lang.traineddata.gz"
           done
-          cp "$modules/tesseract.js/LICENSE.md" docs/ocr/ 2>/dev/null || true
-          cp "$modules/tesseract.js-core/LICENSE" docs/ocr/core/ 2>/dev/null || true
+          cp "$modules/tesseract.js/LICENSE.md" "$bundle/" 2>/dev/null || true
+          cp "$modules/tesseract.js-core/LICENSE" "$bundle/core/" 2>/dev/null || true
+          mv "$bundle" docs/ocr
           du -sh docs/ocr
       - name: Save snapshot
         run: |
