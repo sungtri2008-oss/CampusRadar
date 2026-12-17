@@ -86,6 +86,11 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(dates[0]['start_date'],'2027-03-20')
         self.assertEqual(dates[0]['date'],'2027-03-21')
 
+    def test_publication_timestamp_is_not_an_event(self):
+        dates=extract_dates('Tin từ khoa SEMINAR Thứ 4, 16/12/2026, 14:58 GMT+7 115 Lượt xem\nThời gian dự kiến: 15:30 - 17:00, 18/12/2026 (thứ sáu)')
+        self.assertEqual([d['date'] for d in dates],['2026-12-18'])
+        self.assertTrue(dates[0]['tentative'])
+
     def test_unverified_ocr_and_recent_sources(self):
         e=event_from('Workshop','Một chuyên đề học thuật.','https://hcmus.edu.vn/a','Trường',poster={'text':'Thời gian: 19/12/2026'})
         self.assertEqual(status(e,'2026-12-17'),'review')
