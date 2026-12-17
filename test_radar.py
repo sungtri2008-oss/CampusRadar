@@ -1,5 +1,6 @@
 import unittest
-from radar import Page, candidate, classify, event_from, status
+from radar import Page, candidate, classify, event_from, status, merge_events, scan_changes
+from enrich import form_state, form_allowed
 
 
 class RadarTests(unittest.TestCase):
@@ -24,7 +25,39 @@ class RadarTests(unittest.TestCase):
         self.assertTrue(candidate('Thông báo tổ chức Workshop'))
         self.assertFalse(candidate('Thông báo lễ tốt nghiệp'))
 
+    def test_event_details_and_relative_date(self):
+        event=event_from('Workshop AI','Thời gian: 08h30 ngày 19/12/2026\nĐịa điểm: Hội trường I\nĐối tượng: Sinh viên toàn trường\nHạn nộp minh chứng: 20/12/2026\nBan tổ chức: Đoàn khoa CNTT\nHình thức: Trực tiếp','https://hcmus.edu.vn/a','Trường')
+        self.assertEqual(event['details']['location'],'Hội trường I')
+        self.assertEqual(event['details']['audience'],'Sinh viên toàn trường')
+        self.assertEqual(event['details']['organizer'],'Đoàn khoa CNTT')
+        self.assertEqual(event['details']['format'],'Trực tiếp')
+        self.assertTrue(any(d['kind']=='proof' for d in event['dates']))
+        e=event_from('Workshop AI','Thời gian: 18/12\nHạn đăng ký: 17/12','https://hcmus.edu.vn/b','Trường', published='2026-12-16')
+        self.assertTrue(any(x['date']=='2026-12-18' and x['inferred'] for x in e['dates']))
+
+    def test_dedup_and_change(self):
+        a=event_from('Workshop Kỹ năng AI','Thời gian: 19/12/2026','https://hcmus.edu.vn/a','Trường')
+        b=event_from('Workshop Kỹ năng AI','Thời gian: 19/12/2026','https://fit.hcmus.edu.vn/b','Khoa')
+        c=event_from('Workshop Kỹ năng AI','Thời gian: 21/12/2026','https://fit.hcmus.edu.vn/c','Khoa')
+        merged=merge_events([a,b,c])
+        self.assertEqual(len(merged),2)
+        self.assertEqual(len(merged[0]['aliases']),1)
+        updated=event_from('Workshop Kỹ năng AI','Thời gian: 19/12/2026\nHạn đăng ký: 18/12/2026','https://hcmus.edu.vn/a','Trường')
+        self.assertTrue(scan_changes(a,updated))
+
+    def test_poster_and_excluded_attendance_list(self):
+        page=Page('<main><img src="poster.jpg" alt="Poster Workshop" width="800" height="1200"><img src="logo.png" width="40" height="40"></main>')
+        self.assertEqual(len(page.images),1)
+        self.assertFalse(candidate('Danh sách sinh viên tham gia hội nghị'))
+
+    def test_date_range_and_form_status(self):
+        e=event_from('Seminar','Thời gian: 15:30 - 17:00, 18/12/2026 (thứ sáu)','https://hcmus.edu.vn/a','Trường')
+        self.assertEqual(e['dates'][0]['time'],'15:30')
+        self.assertEqual(e['dates'][0]['end_time'],'17:00')
+        self.assertEqual(form_state(b'<p>This form is currently not accepting responses.</p>','https://docs.google.com/forms/test'),'closed')
+        self.assertEqual(form_state(b'<p>Register</p>','https://docs.google.com/forms/test'),'reachable')
+        self.assertFalse(form_allowed('https://docs.google.com.evil.test/forms'))
+
 
 if __name__=='__main__':
     unittest.main()
-
