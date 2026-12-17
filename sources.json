@@ -1,32 +1,465 @@
 [
-  {"name":"Phòng CTSV","url":"https://ctsv.hcmus.edu.vn/sitemap.xml","type":"sitemap"},
-  {"name":"Trường ĐH KHTN","url":"https://hcmus.edu.vn/","type":"listing"},
-  {"name":"Đoàn trường","url":"https://doantn.hcmus.edu.vn/feed/","type":"feed"},
-  {"name":"Nghiên cứu khoa học sinh viên","title":"Hội nghị khoa học trẻ 2027","url":"https://svnckhcn.hcmus.edu.vn/ysc2027/","type":"article"},
-  {"name":"Khoa CNTT","url":"https://www.fit.hcmus.edu.vn/","type":"listing"},
-  {"name":"Khoa Toán - Tin học","url":"https://www.math.hcmus.edu.vn/","type":"listing"},
-  {"name":"Khoa Sinh học - CNSH","url":"https://fbb.hcmus.edu.vn/tin-tuc.html","type":"listing"},
-  {"name":"Khoa Vật lý - VLKT","url":"https://phys.hcmus.edu.vn/","type":"listing"},
-  {"name":"Khoa Hóa học","url":"https://chemistry.hcmus.edu.vn/","type":"listing"},
-  {"name":"Khoa Địa chất","url":"https://geology.hcmus.edu.vn/","type":"listing"},
-  {"name":"Khoa Môi trường","url":"https://environment.hcmus.edu.vn/","type":"listing"},
-  {"name":"Khoa KH & CN Vật liệu","url":"https://mst.hcmus.edu.vn/","type":"listing"},
-  {"name":"Khoa Điện tử - Viễn thông","url":"https://fetel.hcmus.edu.vn/","type":"listing"},
-  {"name":"Khoa Khoa học liên ngành","url":"https://fis.hcmus.edu.vn/","type":"listing"},
-  {"name":"Facebook Phòng CTSV","url":"https://www.facebook.com/osa.hcmus","type":"social"},
-  {"name":"Facebook Đoàn - Hội Địa chất","url":"https://www.facebook.com/dk.lch.diachatkhtn","type":"social"},
-  {"name":"Facebook Đoàn - Hội Vật liệu","url":"https://www.facebook.com/khvl.khtn/","type":"social"},
-  {"name":"Tuổi trẻ HCMUS","query":"Tuổi trẻ Trường Đại học Khoa học tự nhiên","type":"social"},
-  {"name":"Công dân trẻ KHTN","query":"Công dân trẻ Khoa học tự nhiên","type":"social"},
-  {"name":"U-Sci Hub","query":"U-Sci Hub HCMUS","type":"social"},
-  {"name":"Đoàn - Hội CNTT","query":"Đoàn khoa Liên Chi Hội CNTT HCMUS ITUS","type":"social"},
-  {"name":"Đoàn - Hội Toán Tin","query":"Đoàn Khoa Liên Chi Hội Toán Tin học HCMUS","type":"social"},
-  {"name":"Đoàn - Hội Sinh học CNSH","query":"Đoàn khoa Liên Chi Hội Sinh học Công nghệ Sinh học HCMUS","type":"social"},
-  {"name":"Đoàn - Hội Vật lý","query":"Đoàn khoa Liên Chi Hội Vật lý Vật lý kỹ thuật HCMUS","type":"social"},
-  {"name":"Đoàn - Hội Hóa học","query":"Đoàn khoa Liên Chi Hội Hóa học HCMUS","type":"social"},
-  {"name":"Đoàn - Hội Môi trường","query":"Đoàn khoa Liên Chi Hội Môi trường HCMUS","type":"social"},
-  {"name":"Đoàn - Hội Điện tử Viễn thông","query":"Đoàn khoa Liên Chi Hội Điện tử Viễn thông HCMUS","type":"social"},
-  {"name":"Đoàn - Hội Khoa học liên ngành","query":"Đoàn khoa Liên Chi Hội Khoa học liên ngành HCMUS","type":"social"},
-  {"name":"Chi đoàn / Chi hội nhỏ","query":"chi đoàn chi hội HCMUS cuộc thi sự kiện","type":"social"}
+  {
+    "name": "Phòng CTSV",
+    "url": "https://ctsv.hcmus.edu.vn/sitemap.xml",
+    "type": "sitemap"
+  },
+  {
+    "name": "Trường ĐH KHTN",
+    "url": "https://hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Đoàn trường",
+    "url": "https://doantn.hcmus.edu.vn/feed/",
+    "type": "feed"
+  },
+  {
+    "name": "Nghiên cứu khoa học sinh viên",
+    "title": "Hội nghị khoa học trẻ 2027",
+    "url": "https://svnckhcn.hcmus.edu.vn/ysc2027/",
+    "type": "article"
+  },
+  {
+    "name": "Khoa CNTT",
+    "url": "https://www.fit.hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Toán - Tin học",
+    "url": "https://www.math.hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Sinh học - CNSH",
+    "url": "https://fbb.hcmus.edu.vn/tin-tuc.html",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Vật lý - VLKT",
+    "url": "https://phys.hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Hóa học",
+    "url": "https://chemistry.hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Địa chất",
+    "url": "https://geology.hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Môi trường",
+    "url": "https://environment.hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa KH & CN Vật liệu",
+    "url": "https://mst.hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Điện tử - Viễn thông",
+    "url": "https://fetel.hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Khoa Khoa học liên ngành",
+    "url": "https://fis.hcmus.edu.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Facebook Phòng CTSV",
+    "url": "https://www.facebook.com/osa.hcmus",
+    "type": "social"
+  },
+  {
+    "name": "Facebook Đoàn - Hội Địa chất",
+    "url": "https://www.facebook.com/dk.lch.diachatkhtn",
+    "type": "social"
+  },
+  {
+    "name": "Facebook Đoàn - Hội Vật liệu",
+    "url": "https://www.facebook.com/khvl.khtn/",
+    "type": "social"
+  },
+  {
+    "name": "Tuổi trẻ HCMUS",
+    "query": "Tuổi trẻ Trường Đại học Khoa học tự nhiên",
+    "type": "social"
+  },
+  {
+    "name": "Công dân trẻ KHTN",
+    "query": "Công dân trẻ Khoa học tự nhiên",
+    "type": "social"
+  },
+  {
+    "name": "U-Sci Hub",
+    "query": "U-Sci Hub HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Đoàn - Hội CNTT",
+    "query": "Đoàn khoa Liên Chi Hội CNTT HCMUS ITUS",
+    "type": "social"
+  },
+  {
+    "name": "Đoàn - Hội Toán Tin",
+    "query": "Đoàn Khoa Liên Chi Hội Toán Tin học HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Đoàn - Hội Sinh học CNSH",
+    "query": "Đoàn khoa Liên Chi Hội Sinh học Công nghệ Sinh học HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Đoàn - Hội Vật lý",
+    "query": "Đoàn khoa Liên Chi Hội Vật lý Vật lý kỹ thuật HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Đoàn - Hội Hóa học",
+    "query": "Đoàn khoa Liên Chi Hội Hóa học HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Đoàn - Hội Môi trường",
+    "query": "Đoàn khoa Liên Chi Hội Môi trường HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Đoàn - Hội Điện tử Viễn thông",
+    "query": "Đoàn khoa Liên Chi Hội Điện tử Viễn thông HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Đoàn - Hội Khoa học liên ngành",
+    "query": "Đoàn khoa Liên Chi Hội Khoa học liên ngành HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Chi đoàn / Chi hội nhỏ",
+    "query": "chi đoàn chi hội HCMUS cuộc thi sự kiện",
+    "type": "social"
+  },
+  {
+    "name": "U-Sci Hub — website",
+    "url": "https://uscihub.vn/",
+    "type": "listing"
+  },
+  {
+    "name": "Niêm yết · Đoàn trường",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doantruong/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Hội Sinh viên trường",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_hoisinhvientruong/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa Toán – Tin học",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_toantinhoc/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội Toán – Tin học",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_toantinhoc/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa CNTT",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_congnghethongtin/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội CNTT",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_congnghethongtin/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa Điện tử – Viễn thông",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_dientuvienthong/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội Điện tử – Viễn thông",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_dientuvienthong/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa Hóa học",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_hoahoc/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội Hóa học",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_hoahoc/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa Sinh học – CNSH",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_sinhhoc-congnghesinhhoc/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội Sinh học – CNSH",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_sinhhoc-congnghesinhhoc/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa Vật lý – VLKT",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_vatly-vatlykythuat/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội Vật lý – VLKT",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_vatly-vatlykythuat/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa Môi trường",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_moitruong/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội Môi trường",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_moitruong/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa Địa chất",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_diachat/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội Địa chất",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_diachat/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa Khoa học liên ngành",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_khoahocliennganh/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội Khoa học liên ngành",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_khoahocliennganh/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đoàn khoa KH & CN Vật liệu",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doankhoa_khoahocvacongnghevatlieu/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Liên chi hội KH & CN Vật liệu",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_lchkhoa_khoahocvacongnghevatlieu/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Lý luận trẻ",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_lyluantre/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Sách",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_sach/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Tuyên truyền viên",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_tuyentruyenvien/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Ong nghiên cứu",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_ongnghiencuu/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Anh văn BEE",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_anhvanbee/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB MICUS",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_micus/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đội Văn nghệ Xung kích",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doi_vannghexungkich/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Đội Công tác Xã hội",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_doi_congtacxahoi/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Thể thao điện tử",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_thethaodientu/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Sinh viên 5 Tốt",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_sinhvien5tot/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Kỹ năng",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_kynang/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Chữa lành",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_chualanh/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB TEDxHCMUS",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_tedxhcmus/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · CLB Khởi nghiệp – Đổi mới – Sáng tạo Khoa học",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_clb_khoinghiep-doimoi-sangtaokhoahoc/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Niêm yết · Ban Truyền thông MAT",
+    "url": "https://doantn.hcmus.edu.vn/danh-muc/niem_yet_hoat_dong/nyhd_ban_truyenthongmat/feed/",
+    "type": "feed",
+    "registry": true
+  },
+  {
+    "name": "Facebook · CLB Lý luận trẻ",
+    "query": "CLB Lý luận trẻ HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Sách",
+    "query": "CLB Sách HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Tuyên truyền viên",
+    "query": "CLB Tuyên truyền viên HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Ong nghiên cứu",
+    "query": "CLB Ong nghiên cứu HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Anh văn BEE",
+    "query": "CLB Anh văn BEE HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB MICUS",
+    "query": "CLB MICUS HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · Đội Văn nghệ Xung kích",
+    "query": "Đội Văn nghệ Xung kích HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · Đội Công tác Xã hội",
+    "query": "Đội Công tác Xã hội HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Thể thao điện tử",
+    "query": "CLB Thể thao điện tử HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Sinh viên 5 Tốt",
+    "query": "CLB Sinh viên 5 Tốt HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Kỹ năng",
+    "query": "CLB Kỹ năng HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Chữa lành",
+    "query": "CLB Chữa lành HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB TEDxHCMUS",
+    "query": "CLB TEDxHCMUS HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Khởi nghiệp – Đổi mới – Sáng tạo Khoa học",
+    "query": "CLB Khởi nghiệp – Đổi mới – Sáng tạo Khoa học HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · Ban Truyền thông MAT",
+    "query": "Ban Truyền thông MAT HCMUS",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB Tin học",
+    "query": "CLB Tin học HCMUS FIT",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB An toàn thông tin",
+    "query": "CLB An toàn thông tin HCMUS FIT",
+    "type": "social"
+  },
+  {
+    "name": "Facebook · CLB AI & Data Science",
+    "query": "CLB AI & Data Science HCMUS FIT",
+    "type": "social"
+  }
 ]
-
